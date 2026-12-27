@@ -8,7 +8,7 @@
 :root{--rose:#e11d48;--rose-mid:#f43f5e;--rose-deep:#9f1239;--rose-soft:#fda4af;--cream:#fffaf9;--ink:#26131c;--muted:#75525f;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100vh;overflow-x:hidden;scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse 80% 60% at 12% 10%,rgba(254,205,211,.78) 0%,transparent 55%),radial-gradient(ellipse 70% 60% at 88% 88%,rgba(253,230,138,.52) 0%,transparent 55%),radial-gradient(circle at 50% 45%,#fffcfa 0%,#fff1f2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px 40px;position:relative;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse 80% 60% at 12% 10%,rgba(254,205,211,.78) 0%,transparent 55%),radial-gradient(ellipse 70% 60% at 88% 88%,rgba(253,230,138,.52) 0%,transparent 55%),radial-gradient(circle at 50% 45%,#fffcfa 0%,#fff1f2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px 44px;position:relative;-webkit-font-smoothing:antialiased}
 .serif{font-family:Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif}
 #fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .aura{position:fixed;border-radius:50%;filter:blur(80px);opacity:.34;pointer-events:none;z-index:0;will-change:transform}
@@ -20,12 +20,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .step-pill{border:none;background:transparent;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);opacity:.6;cursor:pointer;transition:all .3s var(--ease)}
 .step-pill.active{opacity:1;color:var(--rose-deep);background:rgba(255,228,230,.85)}
 .step-pill:disabled{cursor:default}
-main{position:relative;z-index:10;width:100%;max-width:520px}
+main{position:relative;z-index:10;width:100%;max-width:530px}
 .stage{transition:opacity .32s var(--ease),transform .38s var(--ease);will-change:opacity,transform}
 .stage.leaving{opacity:0;transform:translate3d(0,-10px,0) scale(.985);pointer-events:none}
 .stage.entering{opacity:0;transform:translate3d(0,16px,0) scale(.985)}
 .hidden{display:none!important}
-.card{background:rgba(255,255,255,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(225,29,72,.1),0 28px 65px -20px rgba(159,18,57,.18),0 10px 26px -10px rgba(38,19,28,.06);border-radius:30px;overflow:hidden}
+.card{background:rgba(255,255,255,.89);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(225,29,72,.1),0 28px 65px -20px rgba(159,18,57,.18),0 10px 26px -10px rgba(38,19,28,.06);border-radius:30px;overflow:hidden}
 .env-btn{width:100%;border:none;background:transparent;color:inherit;padding:42px 28px 38px;text-align:center;cursor:pointer;display:block}
 .kicker{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,241,242,.95);border:1px solid rgba(251,113,133,.28);color:var(--rose-deep);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .env-scene{position:relative;width:246px;height:156px;margin:22px auto 28px;border-radius:22px;background:linear-gradient(150deg,#fff5f6 0%,#fffbeb 100%);border:1.5px solid rgba(253,164,175,.55);box-shadow:inset 0 2px 14px rgba(244,63,94,.07),0 18px 36px -14px rgba(225,29,72,.22);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:650px;animation:floatY 4s ease-in-out infinite;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
@@ -57,30 +57,45 @@ h1{margin:0 0 12px;font-size:33px;line-height:1.14;letter-spacing:-.015em;color:
 .q-box{margin:0 0 26px;padding:22px 20px;border-radius:22px;background:linear-gradient(135deg,#fff1f2 0%,#fff8f1 100%);border:1px solid rgba(251,113,133,.32);text-align:center;box-shadow:inset 0 2px 12px rgba(244,63,94,.05)}
 .q-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:7px}
 .q-title{margin:0;font-size:23.5px;font-style:italic;line-height:1.36;color:var(--ink)}
-.btn-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;min-height:60px}
-.btn-yes{position:relative;overflow:hidden;border:none;border-radius:999px;padding:14px 32px;font-size:16px;font-weight:700;color:#fff;letter-spacing:.01em;background:linear-gradient(135deg,#f43f5e 0%,#e11d48 52%,#be123c 100%);box-shadow:0 12px 30px -6px rgba(225,29,72,.52);cursor:pointer;transition:transform .28s var(--spring),box-shadow .28s var(--ease);will-change:transform}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;min-height:56px}
+.btn-yes{position:relative;overflow:hidden;border:none;border-radius:999px;padding:14px 30px;font-size:15.5px;font-weight:700;color:#fff;letter-spacing:.01em;background:linear-gradient(135deg,#f43f5e 0%,#e11d48 52%,#be123c 100%);box-shadow:0 12px 30px -6px rgba(225,29,72,.52);cursor:pointer;transition:transform .28s var(--spring),box-shadow .28s var(--ease),opacity .2s;will-change:transform}
 .btn-yes::after{content:'';position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);transition:left .65s var(--ease)}
 .btn-yes:hover{box-shadow:0 16px 36px -6px rgba(225,29,72,.68);transform:translate3d(0,-2px,0) scale(1.03)}
 .btn-yes:hover::after{left:140%}
 .btn-yes:active{transform:scale(.97)}
+.btn-yes:disabled{opacity:.7;cursor:wait}
 .btn-no{border:1.5px solid rgba(251,113,133,.5);border-radius:999px;padding:13px 28px;font-size:15px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.96);box-shadow:0 8px 22px -6px rgba(38,19,28,.12);cursor:pointer;user-select:none;touch-action:none;will-change:transform;transition:transform .22s var(--ease),box-shadow .22s}
 .btn-no.floating{position:fixed;top:0;left:0;margin:0;z-index:60;box-shadow:0 14px 32px -8px rgba(159,18,57,.24)}
 .dodge-msg{text-align:center;min-height:24px;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--rose);opacity:0;transform:translateY(4px);transition:all .28s var(--ease)}
 .dodge-msg.show{opacity:1;transform:translateY(0)}
 .cel-wrap{padding:26px 26px 34px;text-align:center}
-.cel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.vibes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 18px}
-.vibe{border:1.5px solid rgba(251,113,133,.28);border-radius:18px;padding:13px 14px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;transition:all .24s var(--ease)}
-.vibe small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:3px}
+.cel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sec-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;text-align:left}
+.vibes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.vibe{border:1.5px solid rgba(251,113,133,.28);border-radius:18px;padding:12px 14px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;transition:all .24s var(--ease)}
+.vibe small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
 .vibe:hover{border-color:#fb7185;transform:translateY(-2px)}
 .vibe.sel{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#f43f5e;box-shadow:0 10px 22px -10px rgba(244,63,94,.35)}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
-.chip{border:1px solid rgba(251,113,133,.32);background:#fff;color:var(--muted);padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .22s var(--ease)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid rgba(251,113,133,.32);background:#fff;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .22s var(--ease)}
 .chip:hover{border-color:var(--rose);color:var(--rose-deep)}
 .chip.sel{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 6px 16px -4px rgba(225,29,72,.45)}
-.ticket{position:relative;background:linear-gradient(135deg,#fff5f6 0%,#fffaf2 100%);border:1.5px dashed rgba(225,29,72,.36);border-radius:20px;padding:16px 18px;text-align:left;margin-bottom:22px;transition:transform .25s var(--ease)}
-.ticket-head{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--rose);margin-bottom:7px}
-.btn-outline{border:1.5px solid rgba(251,113,133,.4);border-radius:999px;padding:13px 22px;font-size:14.5px;font-weight:700;color:var(--rose-deep);background:#fff;cursor:pointer;transition:all .22s var(--ease)}
+.date-row{display:flex;align-items:center;gap:10px;margin-bottom:20px;background:#fff;border:1px solid rgba(251,113,133,.32);border-radius:14px;padding:9px 13px}
+.date-row label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.date-input{flex:1;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);outline:none;min-width:0}
+.ama-box{text-align:left;background:linear-gradient(135deg,#fff8f9 0%,#fffdf8 100%);border:1.5px solid rgba(251,113,133,.3);border-radius:20px;padding:16px 16px 14px;margin-bottom:18px}
+.ama-title{font-size:14.5px;font-weight:700;color:var(--ink);margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.ama-sub{font-size:12px;color:var(--muted);margin:0 0 11px;line-height:1.5}
+.prompt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.p-chip{border:1px solid rgba(225,29,72,.18);background:#fff;color:var(--rose-deep);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s var(--ease)}
+.p-chip:hover{background:#fff1f2;transform:translateY(-1px)}
+.ama-textarea{width:100%;min-height:84px;resize:vertical;border:1.5px solid rgba(251,113,133,.32);border-radius:14px;padding:11px 13px;font-family:inherit;font-size:13.5px;line-height:1.55;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.ama-textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(244,63,94,.12)}
+.ticket{background:linear-gradient(135deg,#fff5f6 0%,#fffaf2 100%);border:1.5px dashed rgba(225,29,72,.36);border-radius:18px;padding:14px 16px;text-align:left;margin-bottom:18px}
+.ticket-head{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+.sent-banner{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #86efac;color:#166534;border-radius:16px;padding:13px 16px;font-size:13.5px;font-weight:600;margin-bottom:16px;text-align:center;animation:cardIn .4s var(--ease)}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.btn-outline{border:1.5px solid rgba(251,113,133,.4);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:700;color:var(--rose-deep);background:#fff;cursor:pointer;transition:all .22s var(--ease)}
 .btn-outline:hover{background:#fff1f2;transform:translateY(-1px)}
 #toast{position:fixed;top:20px;left:50%;transform:translate3d(-50%,-12px,0);background:#26131c;color:#fff;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;box-shadow:0 12px 28px rgba(0,0,0,.22);transition:all .28s var(--ease);z-index:80}
 #toast.show{opacity:1;transform:translate3d(-50%,0,0)}
@@ -166,29 +181,46 @@ h1{margin:0 0 12px;font-size:33px;line-height:1.14;letter-spacing:-.015em;color:
         <button id="backToLetterBtn" type="button" class="back-btn">&larr; Back to Note</button>
         <button id="restartBtn" type="button" class="back-btn">&#8634; Start Over</button>
       </div>
-      <div style="font-size:48px;margin-bottom:6px">&#128144;</div>
+      <div style="font-size:44px;margin-bottom:4px">&#128144;</div>
       <div class="kicker" style="margin-bottom:10px">Best Answer Ever</div>
       <h1 class="serif">Yay! You made my day, Khushi!</h1>
-      <p class="lead" style="margin-bottom:16px">I&rsquo;m genuinely so excited to hang out with you. Pick what sounds best:</p>
+      <p class="lead" style="margin-bottom:18px">Pick a hangout plan &amp; ask me anything&mdash;it goes straight to my inbox.</p>
+      <div class="sec-label">1. Pick our vibe</div>
       <div id="vibeGrid" class="vibes">
         <button type="button" data-v="Coffee &amp; Endless Talks" data-e="&#9749;" class="vibe sel">&#9749; Coffee &amp; Talks<small>Cozy cafe, good vibes</small></button>
         <button type="button" data-v="Good Food &amp; Dessert" data-e="&#127856;" class="vibe">&#127856; Food &amp; Dessert<small>Dinner + sweet treats</small></button>
         <button type="button" data-v="Evening Walk &amp; Music" data-e="&#127749;" class="vibe">&#127749; Evening Walk<small>Chill sunset hangout</small></button>
         <button type="button" data-v="Surprise Me" data-e="&#10024;" class="vibe">&#10024; Surprise Me<small>You plan, I&rsquo;ll show up</small></button>
       </div>
+      <div class="sec-label">2. When works best?</div>
       <div id="timeChips" class="chips">
         <button type="button" data-t="This Weekend" class="chip sel">This Weekend</button>
         <button type="button" data-t="Next Week" class="chip">Next Week</button>
         <button type="button" data-t="Whenever We're Free" class="chip">Whenever We&rsquo;re Free</button>
       </div>
+      <div class="date-row">
+        <label for="exactDate">&#128197; Exact date (optional):</label>
+        <input id="exactDate" type="date" class="date-input"/>
+      </div>
+      <div class="ama-box">
+        <div class="ama-title">&#128172; You can ask me anything</div>
+        <p class="ama-sub">Got a question for me, a place in mind, or a note you want to share? Write freely&mdash;I&rsquo;ll read every word.</p>
+        <div id="promptChips" class="prompt-chips">
+          <button type="button" class="p-chip" data-q="What made you want to ask me out?">What made you ask me out?</button>
+          <button type="button" class="p-chip" data-q="What's your favorite cafe or hangout spot?">Favorite hangout spot?</button>
+          <button type="button" class="p-chip" data-q="Tell me one fun fact about yourself!">One fun fact about you?</button>
+        </div>
+        <textarea id="amaInput" class="ama-textarea" placeholder="Ask me anything or drop a sweet message, Khushi..."></textarea>
+      </div>
       <div class="ticket">
-        <div class="ticket-head"><span>&#127903; Official Hangout Pass</span><span>Confirmed</span></div>
-        <div id="ticketTitle" class="serif" style="font-size:18.5px;font-weight:700;margin-bottom:3px">&#9749; Coffee &amp; Endless Talks</div>
+        <div class="ticket-head"><span>&#127903; Official Hangout Pass</span><span>Ready to Send</span></div>
+        <div id="ticketTitle" class="serif" style="font-size:18px;font-weight:700;margin-bottom:3px">&#9749; Coffee &amp; Endless Talks</div>
         <div id="ticketMeta" style="font-size:12.5px;color:#75525f">Guest of Honor: Khushi &bull; This Weekend</div>
       </div>
+      <div id="sentBanner" class="sent-banner hidden">&#10024; Sent straight to my inbox! Can&rsquo;t wait to reply &amp; see you soon, Khushi &#128150;</div>
       <div class="btn-row">
-        <button id="copyBtn" type="button" class="btn-yes">Copy My Reply &#128203;</button>
-        <button id="confBtn" type="button" class="btn-outline">More Confetti &#127881;</button>
+        <button id="sendMailBtn" type="button" class="btn-yes">Send Date &amp; Message &#128140;</button>
+        <button id="copyBtn" type="button" class="btn-outline">Copy Reply &#128203;</button>
       </div>
     </div>
   </section>
@@ -196,34 +228,16 @@ h1{margin:0 0 12px;font-size:33px;line-height:1.14;letter-spacing:-.015em;color:
 
 <script>
 (()=>{
-const state={stage:'stage1',dodges:0,detached:false,answeredYes:false,noX:0,noY:0,vibe:'Coffee & Endless Talks',emoji:'☕',time:'This Weekend'};
+const FORM_ORIGIN=new URL('https://formsubmit.co/').origin;
+const TARGET_EMAIL='narayansingh965466@gmail.com';
+const state={stage:'stage1',dodges:0,detached:false,answeredYes:false,sending:false,noX:0,noY:0,vibe:'Coffee & Endless Talks',emoji:'☕',time:'This Weekend',exactDate:''};
 const lines=["Haha, nice try Khushi 😉","Whoa! That button has magnet powers 🧲","Too slow! You literally can't catch No 😄","Plot twist: only the Yes button works 💖","Still chasing it? Just tap Yes already ✨","Okay you're quick, but this button is quicker 😂"];
 const $=id=>document.getElementById(id);
-
-function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.tm);showToast.tm=setTimeout(()=>t.classList.remove('show'),2300)}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.tm);showToast.tm=setTimeout(()=>t.classList.remove('show'),2500)}
 
 let transitioning=false;
-function resetNoButton(){
-  const noBtn=$('noBtn'),row=$('btnRow');
-  if(state.detached){state.detached=false;noBtn.classList.remove('floating');noBtn.style.transform='';row.appendChild(noBtn)}
-  noBtn.classList.remove('hidden');$('yesBtn').style.transform='';
-}
-function goStage(next){
-  if(next===state.stage||transitioning)return;
-  transitioning=true;
-  const curEl=$(state.stage),nextEl=$(next);
-  if(state.detached)$('noBtn').classList.add('hidden');
-  curEl.classList.add('leaving');
-  setTimeout(()=>{
-    curEl.classList.add('hidden');curEl.classList.remove('leaving');
-    state.stage=next;
-    $('st1').classList.toggle('active',next==='stage1');$('st2').classList.toggle('active',next==='stage2');$('st3').classList.toggle('active',next==='stage3');
-    if(next==='stage2')resetNoButton();
-    nextEl.classList.remove('hidden');nextEl.classList.add('entering');void nextEl.offsetWidth;
-    requestAnimationFrame(()=>{nextEl.classList.remove('entering');transitioning=false});
-    window.scrollTo({top:0,behavior:'smooth'});
-  },240);
-}
+function resetNoButton(){const noBtn=$('noBtn'),row=$('btnRow');if(state.detached){state.detached=false;noBtn.classList.remove('floating');noBtn.style.transform='';row.appendChild(noBtn)}noBtn.classList.remove('hidden');$('yesBtn').style.transform=''}
+function goStage(next){if(next===state.stage||transitioning)return;transitioning=true;const curEl=$(state.stage),nextEl=$(next);if(state.detached)$('noBtn').classList.add('hidden');curEl.classList.add('leaving');setTimeout(()=>{curEl.classList.add('hidden');curEl.classList.remove('leaving');state.stage=next;$('st1').classList.toggle('active',next==='stage1');$('st2').classList.toggle('active',next==='stage2');$('st3').classList.toggle('active',next==='stage3');if(next==='stage2')resetNoButton();nextEl.classList.remove('hidden');nextEl.classList.add('entering');void nextEl.offsetWidth;requestAnimationFrame(()=>{nextEl.classList.remove('entering');transitioning=false});window.scrollTo({top:0,behavior:'smooth'})},240)}
 $('openBtn').addEventListener('click',()=>{$('envScene').classList.add('env-opening');setTimeout(()=>{$('envScene').classList.remove('env-opening');goStage('stage2')},280)});
 $('backToEnvBtn').addEventListener('click',()=>goStage('stage1'));
 $('backToLetterBtn').addEventListener('click',()=>goStage('stage2'));
@@ -238,35 +252,16 @@ function repelNoButton(px,py,forceJump=false){
   const now=Date.now();if(!forceJump&&now-lastDodgeTime<65)return;lastDodgeTime=now;
   const noBtn=$('noBtn'),yesBtn=$('yesBtn'),br=noBtn.getBoundingClientRect(),yr=yesBtn.getBoundingClientRect();
   const w=Math.max(br.width,82),h=Math.max(br.height,46);
-  if(!state.detached){
-    state.detached=true;state.noX=br.left;state.noY=br.top;
-    noBtn.classList.add('floating');noBtn.style.transition='none';
-    noBtn.style.transform=`translate3d(${Math.round(state.noX)}px,${Math.round(state.noY)}px,0)`;
-    document.body.appendChild(noBtn);void noBtn.offsetWidth;noBtn.style.transition='';
-  }
+  if(!state.detached){state.detached=true;state.noX=br.left;state.noY=br.top;noBtn.classList.add('floating');noBtn.style.transition='none';noBtn.style.transform=`translate3d(${Math.round(state.noX)}px,${Math.round(state.noY)}px,0)`;document.body.appendChild(noBtn);void noBtn.offsetWidth;noBtn.style.transition=''}
   const pad=20,topSafe=68,minX=pad,maxX=Math.max(pad,window.innerWidth-w-pad),minY=topSafe,maxY=Math.max(topSafe,window.innerHeight-h-pad);
   const cx=state.noX+w/2,cy=state.noY+h/2,rx=px!=null?px:cx,ry=py!=null?py:cy;
-  let dx=cx-rx,dy=cy-ry,dist=Math.hypot(dx,dy);
-  if(dist<1){const a=Math.random()*Math.PI*2;dx=Math.cos(a);dy=Math.sin(a);dist=1}
-  const push=forceJump?180:145;
-  let tx=state.noX+(dx/dist)*push,ty=state.noY+(dy/dist)*push;
-  const hitsWall=(tx<=minX+6||tx>=maxX-6||ty<=minY+6||ty>=maxY-6);
-  const overlapsYes=(x,y)=>(x<yr.right+30&&x+w>yr.left-30&&y<yr.bottom+30&&y+h>yr.top-30);
-  if(hitsWall||overlapsYes(tx,ty)||Math.hypot((tx+w/2)-rx,(ty+h/2)-ry)<115){
-    let bestX=minX,bestY=minY,bestScore=-1;
-    for(let i=0;i<36;i++){
-      const candX=minX+Math.random()*Math.max(1,maxX-minX),candY=minY+Math.random()*Math.max(1,maxY-minY);
-      if(overlapsYes(candX,candY))continue;
-      const d=Math.hypot((candX+w/2)-rx,(candY+h/2)-ry);
-      if(d>bestScore){bestScore=d;bestX=candX;bestY=candY}
-    }
-    tx=bestX;ty=bestY;
-  }
+  let dx=cx-rx,dy=cy-ry,dist=Math.hypot(dx,dy);if(dist<1){const a=Math.random()*Math.PI*2;dx=Math.cos(a);dy=Math.sin(a);dist=1}
+  const push=forceJump?180:145;let tx=state.noX+(dx/dist)*push,ty=state.noY+(dy/dist)*push;
+  const hitsWall=(tx<=minX+6||tx>=maxX-6||ty<=minY+6||ty>=maxY-6),overlapsYes=(x,y)=>(x<yr.right+30&&x+w>yr.left-30&&y<yr.bottom+30&&y+h>yr.top-30);
+  if(hitsWall||overlapsYes(tx,ty)||Math.hypot((tx+w/2)-rx,(ty+h/2)-ry)<115){let bestX=minX,bestY=minY,bestScore=-1;for(let i=0;i<36;i++){const candX=minX+Math.random()*Math.max(1,maxX-minX),candY=minY+Math.random()*Math.max(1,maxY-minY);if(overlapsYes(candX,candY))continue;const d=Math.hypot((candX+w/2)-rx,(candY+h/2)-ry);if(d>bestScore){bestScore=d;bestX=candX;bestY=candY}}tx=bestX;ty=bestY}
   state.noX=Math.round(Math.min(maxX,Math.max(minX,tx)));state.noY=Math.round(Math.min(maxY,Math.max(minY,ty)));
   noBtn.style.transform=`translate3d(${state.noX}px,${state.noY}px,0)`;
-  state.dodges++;
-  const msg=lines[(state.dodges-1)%lines.length],dm=$('dodgeMsg');
-  dm.textContent=state.dodges>=3?`${msg} (${state.dodges} tries)`:msg;dm.classList.add('show');
+  state.dodges++;const msg=lines[(state.dodges-1)%lines.length],dm=$('dodgeMsg');dm.textContent=state.dodges>=3?`${msg} (${state.dodges} tries)`:msg;dm.classList.add('show');
   yesBtn.style.transform=`scale(${Math.min(1+state.dodges*0.032,1.22).toFixed(3)})`;
 }
 const noBtnEl=$('noBtn');
@@ -276,12 +271,27 @@ document.addEventListener('mousemove',e=>{if(state.stage!=='stage2')return;const
 document.addEventListener('touchmove',e=>{if(state.stage!=='stage2')return;const t=e.touches&&e.touches[0];if(!t)return;const r=noBtnEl.getBoundingClientRect();if(Math.hypot(t.clientX-(r.left+r.width/2),t.clientY-(r.top+r.height/2))<115)repelNoButton(t.clientX,t.clientY,true)},{passive:true});
 window.addEventListener('resize',()=>{if(state.detached&&state.stage==='stage2'){const r=noBtnEl.getBoundingClientRect();state.noX=Math.round(Math.min(Math.max(20,state.noX),Math.max(20,window.innerWidth-r.width-20)));state.noY=Math.round(Math.min(Math.max(68,state.noY),Math.max(68,window.innerHeight-r.height-20)));noBtnEl.style.transform=`translate3d(${state.noX}px,${state.noY}px,0)`}});
 
-function updateTicket(){$('ticketTitle').textContent=`${state.emoji} ${state.vibe}`;$('ticketMeta').textContent=`Guest of Honor: Khushi • ${state.time}`}
+function updateTicket(){const datePart=state.exactDate?`${state.time} (${state.exactDate})`:state.time;$('ticketTitle').textContent=`${state.emoji} ${state.vibe}`;$('ticketMeta').textContent=`Guest of Honor: Khushi • ${datePart}`}
 $('yesBtn').addEventListener('click',()=>{state.answeredYes=true;$('st3').disabled=false;updateTicket();goStage('stage3');setTimeout(launchConfetti,260)});
-$('confBtn').addEventListener('click',launchConfetti);
 $('vibeGrid').addEventListener('click',e=>{const b=e.target.closest('.vibe');if(!b)return;document.querySelectorAll('.vibe').forEach(k=>k.classList.remove('sel'));b.classList.add('sel');state.vibe=b.dataset.v;state.emoji=b.dataset.e;updateTicket()});
 $('timeChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(k=>k.classList.remove('sel'));b.classList.add('sel');state.time=b.dataset.t;updateTicket()});
-$('copyBtn').addEventListener('click',()=>{const txt=`Hey! I opened your page and I'm saying YES 💖 Let's do ${state.vibe} (${state.time})!`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>showToast('Reply copied! Ready to send 💌')).catch(()=>fallbackCopy(txt))}else fallbackCopy(txt)});
+$('exactDate').addEventListener('change',e=>{state.exactDate=e.target.value;updateTicket()});
+$('promptChips').addEventListener('click',e=>{const b=e.target.closest('.p-chip');if(!b)return;const ta=$('amaInput');ta.value=ta.value.trim()?`${ta.value.trim()}\n${b.dataset.q}`:b.dataset.q;ta.focus()});
+
+$('sendMailBtn').addEventListener('click',async()=>{
+  if(state.sending)return;
+  const btn=$('sendMailBtn'),msg=$('amaInput').value.trim();
+  state.sending=true;btn.disabled=true;btn.textContent='Sending... ✨';
+  try{
+    const res=await fetch(`${FORM_ORIGIN}/ajax/${TARGET_EMAIL}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'💌 Khushi said YES & sent you a message!',_template:'table',_captcha:'false',From:'Khushi',Answer:'Yes, I want to! 💖',Hangout_Vibe:state.vibe,Preferred_Timing:state.time,Exact_Date:state.exactDate||'Not specified',Question_or_Message:msg||'No extra message — just excited to hang out!',No_Button_Tries:String(state.dodges)})});
+    const data=await res.json();
+    if(res.ok&&(data.success===true||data.success==='true')){$('sentBanner').classList.remove('hidden');btn.textContent='Sent to Inbox 💖';showToast('Sent straight to his email! 💌');launchConfetti()}
+    else throw new Error('Needs activation');
+  }catch(err){showToast('Could not send directly — try Copy Reply!');btn.textContent='Try Sending Again 💌'}
+  finally{state.sending=false;btn.disabled=false}
+});
+
+$('copyBtn').addEventListener('click',()=>{const msg=$('amaInput').value.trim(),datePart=state.exactDate?`${state.time} (${state.exactDate})`:state.time,txt=`Hey! I opened your page and I'm saying YES 💖 Let's do ${state.vibe} — ${datePart}!`+(msg?`\n\nMy note/question: ${msg}`:'');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>showToast('Reply copied! Ready to send 💌')).catch(()=>fallbackCopy(txt))}else fallbackCopy(txt)});
 function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('Reply copied! Ready to send 💌')}catch(e){showToast('Ready to send: Yes! 💖')}document.body.removeChild(ta)}
 
 const cv=$('fxCanvas'),ctx=cv.getContext('2d');let ambient=[],confetti=[];
