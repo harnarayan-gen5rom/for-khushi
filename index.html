@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>For Khushi - A Little Question</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#2d1b22;background:radial-gradient(circle at 12% 18%,rgba(254,205,211,.72),transparent 46%),radial-gradient(circle at 88% 82%,rgba(254,215,170,.6),transparent 48%),#fff5f3;display:flex;align-items:center;justify-content:center;padding:72px 16px 32px;overflow-x:hidden}
+.serif{font-family:Georgia,'Times New Roman',serif}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.music-bar{position:fixed;top:14px;right:14px;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:1px solid rgba(251,113,133,.3);border-radius:999px;padding:7px 12px;display:flex;align-items:center;gap:9px;box-shadow:0 8px 24px rgba(190,18,60,.12)}
+.eq-wrap{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq{width:3px;height:5px;border-radius:99px;background:#e11d48}
+.playing .eq{animation:eq .65s ease-in-out infinite alternate}
+.playing .eq:nth-child(2){animation-delay:.18s}.playing .eq:nth-child(3){animation-delay:.32s}
+@keyframes eq{from{height:4px}to{height:14px}}
+.m-btn{width:28px;height:28px;border-radius:50%;border:none;background:#e11d48;color:#fff;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.m-link{text-decoration:none;font-size:11px;font-weight:600;color:#be123c;background:#fff1f2;border:1px solid #fecdd3;padding:5px 10px;border-radius:999px}
+main{position:relative;z-index:10;width:100%;max-width:520px}
+.card{background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid rgba(251,113,133,.28);border-radius:26px;box-shadow:0 24px 60px -16px rgba(190,18,60,.18);overflow:hidden;animation:fadeUp .65s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
+.env-wrap{padding:36px 26px;text-align:center;cursor:pointer;width:100%;border:none;background:transparent;color:inherit}
+.env-box{position:relative;width:220px;height:140px;margin:0 auto 24px;border-radius:18px;background:linear-gradient(135deg,#fff1f2,#fffbeb);border:1px solid #fecdd3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wax{position:relative;z-index:2;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fb7185,#e11d48 55%,#9f1239);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-style:italic;box-shadow:0 8px 20px rgba(225,29,72,.38)}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #fecdd3;color:#e11d48;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.hero{height:165px;background:linear-gradient(135deg,#ffe4e6 0%,#fdf2f8 50%,#fef3c7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.body{padding:28px 26px 32px}
+h1{margin:0 0 12px;font-size:32px;line-height:1.15}
+p{margin:0 0 14px;font-size:15px;line-height:1.68;color:#4b343c}
+.q-box{margin:20px 0 24px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#fff1f2,#fffbeb);border:1px solid #fecdd3;text-align:center}
+.q-box h2{margin:6px 0 0;font-size:23px;font-style:italic;line-height:1.35;color:#2d1b22}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;min-height:58px}
+.btn-yes{border:none;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f43f5e,#e11d48,#be123c);box-shadow:0 10px 26px -6px rgba(225,29,72,.52);cursor:pointer;transition:transform .2s}
+.btn-no{border:1px solid #fecdd3;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:600;color:#6e4e58;background:#fff;cursor:pointer;transition:left .16s ease,top .16s ease;user-select:none;touch-action:none}
+.d-msg{text-align:center;min-height:24px;margin-top:16px;font-size:14px;font-weight:600;color:#e11d48}
+.vibes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+.vibe{border:1px solid #fecdd3;border-radius:16px;padding:12px;background:#fff;font-size:13px;font-weight:600;color:#2d1b22;cursor:pointer;text-align:left}
+.vibe.sel{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#f43f5e}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2d1b22;color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div id="mPill" class="music-bar">
+  <div class="eq-wrap"><span class="eq"></span><span class="eq"></span><span class="eq"></span></div>
+  <div style="line-height:1.2">
+    <div style="font-size:11px;font-weight:700">I Love You &bull; Bodyguard</div>
+    <div id="mStat" style="font-size:10px;color:#6e4e58">Tap Open for music</div>
+  </div>
+  <button id="mBtn" type="button" class="m-btn" aria-label="Toggle music">&#9654;</button>
+  <a href="https://www.youtube.com/watch?v=0JLRExeOH-k" target="_blank" rel="noopener noreferrer" class="m-link">Play Song &#8599;</a>
+</div>
+
+<div id="toast">Reply copied! Ready to send</div>
+
+<main>
+  <section id="s1" style="text-align:center">
+    <div class="pill">&#10024; A Special Little Note</div>
+    <div class="card">
+      <button id="openBtn" type="button" class="env-wrap">
+        <div class="env-box">
+          <svg viewBox="0 0 260 160" style="position:absolute;inset:0;width:100%;height:100%"><polygon points="0,160 130,84 260,160" fill="#ffe4e6"/><polygon points="0,0 130,88 260,0" fill="#fecdd3" opacity=".75"/></svg>
+          <div class="wax serif">K</div>
+        </div>
+        <h1 class="serif">For Khushi</h1>
+        <p style="margin-bottom:6px">Someone put together a little something just for you.</p>
+        <p style="font-size:12px;color:#e11d48;font-weight:600;margin-bottom:22px">&#127925; Turn on your sound &amp; tap to open</p>
+        <span class="btn-yes" style="display:inline-block">Open Note &#128140;</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="s2" class="hidden">
+    <div class="card">
+      <div class="hero">
+        <div style="font-size:44px;margin-bottom:8px">&#9749; &#127800; &#10024;</div>
+        <span class="pill" style="margin:0">Just for you, Khushi</span>
+      </div>
+      <div class="body">
+        <h1 class="serif">Hey Khushi,</h1>
+        <p>I know I don&rsquo;t know you all that much yet, and maybe this is a little unexpected&mdash;but I just wanted to be completely honest with you.</p>
+        <p>I genuinely <strong style="color:#be123c">love talking to you</strong>. Whenever we talk, I feel really good and it always leaves me smiling. I&rsquo;m feeling a warm connection here, and I&rsquo;d love to get to know you better in person.</p>
+        <div class="q-box">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e11d48">So here&rsquo;s my question</div>
+          <h2 class="serif">Do you wanna go out for a hangout or a date with me?</h2>
+        </div>
+        <div class="btns">
+          <button id="yesBtn" type="button" class="btn-yes">Yes, I want to! &#128150;</button>
+          <button id="noBtn" type="button" class="btn-no">No</button>
+        </div>
+        <div id="dMsg" class="d-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s3" class="hidden">
+    <div class="card" style="padding:32px 26px;text-align:center">
+      <div style="font-size:48px;margin-bottom:8px">&#128144;</div>
+      <div class="pill">Best Answer Ever</div>
+      <h1 class="serif">Yay! You made my day, Khushi!</h1>
+      <p>I&rsquo;m so excited to hang out with you. Pick a vibe you&rsquo;d love:</p>
+      <div id="vGrid" class="vibes">
+        <button type="button" data-v="Coffee &amp; Endless Talks" class="vibe sel">&#9749; Coffee &amp; Talks</button>
+        <button type="button" data-v="Good Food &amp; Dessert" class="vibe">&#127856; Food &amp; Dessert</button>
+        <button type="button" data-v="Evening Walk &amp; Music" class="vibe">&#127749; Evening Walk</button>
+        <button type="button" data-v="Surprise Me" class="vibe">&#10024; Surprise Me</button>
+      </div>
+      <div class="btns">
+        <button id="copyBtn" type="button" class="btn-yes">Copy My Reply &#128203;</button>
+        <button id="confBtn" type="button" class="btn-no">More Confetti &#127881;</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+let stage='s1',dodges=0,det=false,playing=false,vibe='Coffee & Endless Talks',melTimer=null,actx=null,step=0;
+const lines=["Haha, nice try Khushi 😉","Oops, too slow! That button is shy ✨","Nope, you can't click that one 😄","Plot twist: only Yes works 💖","Still chasing it? Click Yes already!"];
+const notes=[329.63,392.00,440.00,493.88,440.00,392.00,329.63,293.66,329.63,392.00,523.25,493.88,440.00,392.00];
+const $=id=>document.getElementById(id);
+
+function playNote(f,dur=0.45,vol=0.05){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();
+  const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+  o.type='triangle';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.04);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function startM(){
+  if(playing)return;playing=true;
+  $('mBtn').textContent='❚❚';$('mStat').textContent='Romantic melody on 🎵';$('mPill').classList.add('playing');
+  playNote(notes[step%notes.length]);step++;
+  melTimer=setInterval(()=>{playNote(notes[step%notes.length]);step++},520);
+}
+function stopM(){
+  playing=false;clearInterval(melTimer);
+  $('mBtn').textContent='▶';$('mStat').textContent='Paused • Tap to play';$('mPill').classList.remove('playing');
+}
+$('mBtn').onclick=()=>playing?stopM():startM();
+$('openBtn').onclick=()=>{startM();stage='s2';$('s1').classList.add('hidden');$('s2').classList.remove('hidden')};
+
+function dodge(px,py){
+  if(stage!=='s2')return;
+  const b=$('noBtn'),y=$('yesBtn'),br=b.getBoundingClientRect(),yr=y.getBoundingClientRect();
+  const w=Math.max(br.width,80),h=Math.max(br.height,46);
+  if(!det){det=true;b.style.position='fixed';b.style.zIndex='50';b.style.left=br.left+'px';b.style.top=br.top+'px';void b.offsetWidth}
+  const pad=20,maxX=Math.max(pad,innerWidth-w-pad),maxY=Math.max(76,innerHeight-h-pad);
+  let bx=pad,by=76,best=-1;
+  for(let i=0;i<30;i++){
+    const cx=pad+Math.random()*(maxX-pad),cy=76+Math.random()*(maxY-76);
+    if(cx<yr.right+28&&cx+w>yr.left-28&&cy<yr.bottom+28&&cy+h>yr.top-28)continue;
+    const d=Math.hypot(cx+w/2-(px??br.left),cy+h/2-(py??br.top));
+    if(d>best){best=d;bx=cx;by=cy}if(d>170)break;
+  }
+  b.style.left=Math.round(bx)+'px';b.style.top=Math.round(by)+'px';
+  dodges++;
+  $('dMsg').textContent=lines[(dodges-1)%lines.length];
+  y.style.transform=`scale(${Math.min(1+dodges*0.035,1.24).toFixed(2)})`;
+}
+['pointerenter','mouseenter','pointerdown','touchstart','click'].forEach(ev=>$('noBtn').addEventListener(ev,e=>{e.preventDefault();const t=e.touches&&e.touches[0];dodge(t?t.clientX:e.clientX,t?t.clientY:e.clientY)},{passive:false}));
+$('noBtn').addEventListener('focus',()=>{$('noBtn').blur();dodge()});
+let lt=0;document.addEventListener('mousemove',e=>{if(stage!=='s2'||Date.now()-lt<120)return;const r=$('noBtn').getBoundingClientRect();if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<75){lt=Date.now();dodge(e.clientX,e.clientY)}});
+
+const c=$('bg'),x=c.getContext('2d');let ps=[],cf=[];
+const rs=()=>{c.width=innerWidth;c.height=innerHeight;ps=Array.from({length:24},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:4+Math.random()*5,vy:.25+Math.random()*.4,a:.2+Math.random()*.28}))};
+const boom=()=>{for(let i=0;i<90;i++)cf.push({x:c.width/2,y:c.height*.55,vx:(Math.random()-.5)*12,vy:-4-Math.random()*9,col:['#f43f5e','#fb7185','#fda4af','#fbbf24','#ec4899'][i%5],s:4+Math.random()*5,l:1})};
+const tk=()=>{x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;if(p.y>c.height+15){p.y=-10;p.x=Math.random()*c.width}x.fillStyle=`rgba(244,63,94,${p.a})`;x.beginPath();x.arc(p.x,p.y,p.r/2,0,Math.PI*2);x.fill()});cf=cf.filter(p=>p.l>0);cf.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.l-=.012;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.col;x.fillRect(p.x,p.y,p.s,p.s);x.globalAlpha=1});requestAnimationFrame(tk)};
+addEventListener('resize',rs);addEventListener('load',()=>{rs();tk()});
+
+$('yesBtn').onclick=()=>{stage='s3';$('noBtn').classList.add('hidden');$('s2').classList.add('hidden');$('s3').classList.remove('hidden');boom()};
+$('confBtn').onclick=boom;
+$('vGrid').onclick=e=>{const b=e.target.closest('.vibe');if(!b)return;document.querySelectorAll('.vibe').forEach(k=>k.classList.remove('sel'));b.classList.add('sel');vibe=b.dataset.v};
+$('copyBtn').onclick=()=>{const txt=`Hey! I opened your page and I'm saying YES 💖 Let's do ${vibe}!`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t)});$('toast').style.opacity='1';setTimeout(()=>$('toast').style.opacity='0',2200)};
+})();
+</script>
+</body>
+</html>
