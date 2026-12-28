@@ -139,9 +139,9 @@ main{position:relative;z-index:10;width:100%;max-width:496px;perspective:1200px}
 }
 
 /* Stage 1: Hyper-Tactile 3D Love Envelope */
-.env-btn{
-  width:100%;border:none;background:transparent;color:inherit;
-  padding:42px 28px 40px;text-align:center;cursor:pointer;display:block;
+.env-inner{
+  width:100%;color:inherit;
+  padding:42px 28px 40px;text-align:center;display:block;
 }
 .env-meta{transition:opacity .34s var(--ease),transform .42s var(--ease)}
 .is-opening .env-meta{opacity:0;transform:translate3d(0,18px,0)}
@@ -199,9 +199,12 @@ main{position:relative;z-index:10;width:100%;max-width:496px;perspective:1200px}
   overflow:visible;
   transform-style:preserve-3d;
   animation:floatY 4.2s ease-in-out infinite;
+  cursor:pointer;
   transition:transform .62s var(--silk),box-shadow .45s var(--ease);
 }
-.env-btn:hover .env-scene{
+.env-scene:focus-visible{outline:2px solid var(--rose);outline-offset:6px}
+.env-scene:hover,
+.env-inner:has(#openBtn:hover) .env-scene{
   box-shadow:
     inset 0 2px 0 rgba(255,255,255,.92),
     inset 0 -8px 18px rgba(159,18,57,.1),
@@ -246,7 +249,7 @@ main{position:relative;z-index:10;width:100%;max-width:496px;perspective:1200px}
 }
 .mini-greet{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:2px}
 .mini-bar{height:4px;border-radius:99px;background:rgba(244,63,94,.18)}
-.env-btn:hover .env-letter-sheet{transform:translate3d(0,-12px,0) scale(.985)}
+.env-scene:hover .env-letter-sheet,.env-inner:has(#openBtn:hover) .env-letter-sheet{transform:translate3d(0,-12px,0) scale(.985)}
 .letter-rising .env-letter-sheet{
   transform:translate3d(0,-116px,0) scale(1.12);
   box-shadow:0 30px 58px -12px rgba(159,18,57,.36);
@@ -269,7 +272,7 @@ main{position:relative;z-index:10;width:100%;max-width:496px;perspective:1200px}
   filter:drop-shadow(0 8px 10px rgba(159,18,57,.18));
 }
 .env-flap-wrap svg{width:100%;height:100%;display:block;overflow:visible}
-.env-btn:hover .env-flap-wrap{transform:rotateX(28deg)}
+.env-scene:hover .env-flap-wrap,.env-inner:has(#openBtn:hover) .env-flap-wrap{transform:rotateX(28deg)}
 .env-opening .env-flap-wrap{transform:rotateX(180deg);filter:drop-shadow(0 -4px 8px rgba(159,18,57,.1))}
 .env-flap-behind{z-index:1!important}
 
@@ -290,7 +293,7 @@ main{position:relative;z-index:10;width:100%;max-width:496px;perspective:1200px}
 }
 .wax-k{font-size:26px;font-style:italic;font-weight:700;line-height:1;text-shadow:0 2px 4px rgba(90,8,32,.4)}
 .wax-heart{font-size:9px;margin-top:1px;opacity:.95}
-.env-btn:hover .wax{transform:scale(1.1) rotate(-5deg)}
+.env-scene:hover .wax,.env-inner:has(#openBtn:hover) .wax{transform:scale(1.1) rotate(-5deg)}
 .env-opening .wax{transform:scale(1.32) translateY(-10px);opacity:0}
 
 .env-spark{
@@ -572,7 +575,7 @@ h1{margin:0 0 14px;font-size:33px;line-height:1.15;letter-spacing:-.02em;color:v
   .q-title{font-size:21px}
   .letter-body{padding:24px 20px 28px}
   .cel-wrap{padding:22px 18px 28px}
-  .env-btn{padding:34px 20px 34px}
+  .env-inner{padding:34px 20px 34px}
   .date-row{flex-direction:column;align-items:flex-start;gap:6px}
   .date-input{width:100%;text-align:left}
 }
@@ -599,13 +602,13 @@ h1{margin:0 0 14px;font-size:33px;line-height:1.15;letter-spacing:-.02em;color:v
   <!-- STAGE 1: Tactile 3D Love Envelope -->
   <section id="stage1" class="stage">
     <div class="card env-card tilt-card">
-      <button id="openBtn" type="button" class="env-btn">
+      <div class="env-inner">
         <div class="kicker env-meta reveal d1">&#10024; A Special Little Note</div>
 
         <div class="env-wrap reveal d2">
           <div class="env-glow" aria-hidden="true"></div>
           <div class="env-floor-shadow" aria-hidden="true"></div>
-          <div class="env-scene" id="envScene">
+          <div class="env-scene" id="envScene" role="button" tabindex="0" aria-label="Open Envelope">
             <span class="env-spark es1" aria-hidden="true">&#10084;</span>
             <span class="env-spark es2" aria-hidden="true">&#10084;</span>
             <span class="env-spark es3" aria-hidden="true">&#10022;</span>
@@ -673,8 +676,8 @@ h1{margin:0 0 14px;font-size:33px;line-height:1.15;letter-spacing:-.02em;color:v
 
         <h1 class="serif env-meta reveal d3">For Khushi</h1>
         <p class="lead env-meta reveal d4" style="margin-bottom:26px">Someone put together a little something just for you.</p>
-        <span class="btn-yes env-meta reveal d5" style="display:inline-block">Open Note &#128140;</span>
-      </button>
+        <button id="openBtn" type="button" class="btn-yes env-meta reveal d5" style="display:inline-block">Open Note &#128140;</button>
+      </div>
     </div>
   </section>
 
@@ -924,6 +927,8 @@ function goStage(next){
 }
 
 $('openBtn').addEventListener('click',openEnvelopeSeamlessly);
+$('envScene').addEventListener('click',openEnvelopeSeamlessly);
+$('envScene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelopeSeamlessly()}});
 $('backToEnvBtn').addEventListener('click',()=>goStage('stage1'));
 $('backToLetterBtn').addEventListener('click',()=>goStage('stage2'));
 $('restartBtn').addEventListener('click',()=>{
